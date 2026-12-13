@@ -1,23 +1,26 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-export default function BackgroundAudio() {
+export default function BackgroundAudio({ playing = false }) {
   const audioRef = useRef(null);
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (audio) {
-      audio.volume = 0.3; // adjust volume
-      audio.play().catch((e) => {
-        console.warn("Autoplay failed:", e.message);
+    if (!audio) return;
+    audio.volume = 0.25;
+
+    if (playing) {
+      audio.play().catch(() => {
+        // Browser blocked playback until user gesture
       });
+    } else {
+      audio.pause();
     }
-  }, []);
+  }, [playing]);
 
   return (
-    <audio ref={audioRef} loop autoPlay hidden>
+    <audio ref={audioRef} loop preload="none" hidden>
       <source src="/assets/bg.mp3" type="audio/mpeg" />
-      Your browser does not support the audio element.
     </audio>
   );
 }

@@ -1,43 +1,82 @@
-// components/Identity.jsx
 "use client";
 import React from "react";
-import TextType from "../utils/TypingText"; // Ensure correct path
-
 
 const About = () => {
+  const profileRows = [
+    { label: "Name", value: "Shresth Maheshwari" },
+    { label: "Alias", value: "The Debugger" },
+    { label: "Role", value: "Engineer by day, Full-Stack Architect by night" },
+    { label: "Location", value: "NIT Hamirpur" },
+    { label: "Division", value: "Electronics & Communication — Dual Degree (B.Tech + M.Tech)" },
+  ];
+
+  const capabilities = [
+    "Constructs full-stack web applications engineered for Gotham-scale resilience.",
+    "Crafts precision terminal-driven interfaces and cinematic user experiences.",
+    "Builds decentralized smart-contract systems across Polygon and EVM networks.",
+  ];
+
+  const stack = [
+    "Git · Version Control",
+    "React & Next.js · Application Architecture",
+    "Solidity · Smart Contracts",
+    "Tailwind CSS & GSAP · Motion & Interface Systems",
+  ];
+
   return (
-    <div className=" font-genesix font-light text-[8px] md:text-xl lg:text-2xl whitespace-pre-wrap px-2 text-gray-400">
-      <div><span className="text-[#D2B301]">QUERY: Subject Profile-</span> <span className="font-bold text-gray-400"> "Shresth Maheshwari"</span></div>
+    <div className="space-y-6 font-genesix text-sm md:text-base text-zinc-300">
+      <div className="space-y-1">
+        <p className="text-xs font-ethnocentric tracking-wide text-[#D4AF37]">
+          Operative Dossier
+        </p>
+        <h3 className="font-ethnocentric text-lg md:text-2xl tracking-tight text-zinc-100">
+          Shresth Maheshwari
+        </h3>
+        <p className="text-xs text-zinc-400">
+          High-Potential Operative · Developer Clearance · Active
+        </p>
+      </div>
 
-      <div className="text-[#D2B301] mt-5">[IDENTITY CONFIRMED]  </div>
-      <div className="text-gray-400 flex"><h1 className="text-[#D2B301]">[CLASSIFICATION:</h1> HIGH-POTENTIAL OPERATIVE]</div>
-      <div className="text-gray-400 flex"><h1 className="text-[#D2B301]">[SECURITY CLEARANCE:</h1> DEVELOPER LEVEL ∞]</div>
+      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 border-t border-b border-white/[0.08] py-4">
+        {profileRows.map((item) => (
+          <div key={item.label} className="space-y-0.5">
+            <dt className="text-xs text-zinc-500 font-ethnocentric">{item.label}</dt>
+            <dd className="text-sm text-zinc-200">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
 
-      <div className="flex text-gray-400 mt-5"> <h1 className="text-[#D2B301]">Name:</h1> Shresth Maheshwari  </div>
-      <div className="flex text-gray-400"><h1 className="text-[#D2B301]">Alias:</h1> The Debugger </div>
-      <div className="flex text-gray-400"><h1 className="text-[#D2B301]">Occupation:</h1> Engineer by day, Full-Stack Vigilante by night  </div>
-      <div className="flex text-gray-400"><h1 className="text-[#D2B301]">Location:</h1> NIT Hamirpur  </div>
-      <div className="flex text-gray-400"><h1 className="text-[#D2B301]">Division:</h1> Electronics & Communication — Dual Degree Program (B.Tech + M.Tech)</div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-2">
+          <h4 className="text-xs font-ethnocentric tracking-wide text-zinc-400">
+            Field Capabilities
+          </h4>
+          <ul className="space-y-2 text-sm text-zinc-300">
+            {capabilities.map((cap, idx) => (
+              <li key={idx} className="flex gap-2.5">
+                <span className="font-ethnocentric text-xs text-[#D4AF37] tabular-nums">
+                  0{idx + 1}.
+                </span>
+                <span>{cap}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <ol className="mt-5 text-gray-400">
-        <li>- Constructs full-stack web applications — believed to aid Gotham-level scalability.</li>
-        <li>- Crafts terminal-based interfaces with eerie precision.</li>
-        <li>- Tames blockchain networks — no cape required.</li>
-      </ol>
-
-      <ol className="mt-5 text-gray-400">
-        <div className="text-[#D2B301]">Tools Detected:</div>
-        <li>- Git (Version Control Batarang)</li>
-        <li>- React (Component Grappling Hook)</li>
-        <li>- Next.js, Solidity, TailwindCSS (Multi-tool Arsenal)</li>
-        <li>- Hoodie (Stealth Mode: Enabled)</li>
-      </ol>
-
-      <div className="mt-5">[STATUS: ACTIVE] </div>
-      <div>[RECOMMENDATION: Keep watching — this one prefers to operate from the shadows.]</div>
-
-
-      <div>[:: END TRANSMISSION ::]</div>
+        <div className="space-y-2">
+          <h4 className="text-xs font-ethnocentric tracking-wide text-zinc-400">
+            Primary Arsenal
+          </h4>
+          <ul className="space-y-2 text-sm text-zinc-300">
+            {stack.map((tool, idx) => (
+              <li key={idx} className="flex gap-2.5">
+                <span className="font-mono text-zinc-500">—</span>
+                <span>{tool}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 };

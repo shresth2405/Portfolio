@@ -1,26 +1,41 @@
-import React from 'react';
+"use client";
+import React from "react";
+import { useTerminal } from "@/context/TerminalContext";
 
 function Help() {
+  const { executeCommand } = useTerminal();
+
   const commands = [
-    { command: "identity", description: "Reveal the identity" },
-    { command: "projects", description: "Display the list of featured projects" },
-    { command: "blogs", description: "Read my open source journey blogs" },
-    { command: "contact", description: "Ways to reach out — if you're not a bot" },
-    { command: "clear", description: "Clear the terminal screen" },
-    { command: "resume", description: "Get my resume" },
-    { command: "help", description: "Show this help message" },
+    { command: "identity", description: "Reveal operative dossier and technical background" },
+    { command: "projects", description: "Display the 3 featured flagship projects" },
+    { command: "works", description: "Trace all GitHub repositories by tech stack" },
+    { command: "blogs", description: "Read field notes and open-source dispatches" },
+    { command: "resume", description: "Access curriculum vitae and credentials" },
+    { command: "contact", description: "Transmit a direct message" },
+    { command: "clear", description: "Purge active terminal output buffer" },
+    { command: "help", description: "Display this command reference" },
   ];
 
   return (
-    <div className=" font-genesix text-[8px] md:text-xl lg:text-2xl font-light text-[#D2B301]">
-      <h2 className="mb-2 ">Available Commands:</h2>
-      <ul className="list-none space-y-1 text-gray-400 ">
-        {commands.map((cmd, index) => (
-          <li key={index}>
-            <span className="text-[#D2B301]">$ {cmd.command}</span> — {cmd.description}
-          </li>
+    <div className="space-y-3 font-genesix text-sm md:text-base">
+      <p className="text-zinc-400">
+        Select a command below or type it directly into the prompt:
+      </p>
+      <div className="divide-y divide-white/[0.06] border border-white/[0.08] rounded-lg bg-[#090B10]">
+        {commands.map((cmd) => (
+          <button
+            key={cmd.command}
+            type="button"
+            onClick={() => executeCommand(cmd.command)}
+            className="w-full flex items-baseline justify-between gap-4 px-4 py-2.5 text-left hover:bg-white/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+          >
+            <span className="font-ethnocentric text-xs text-[#D4AF37] whitespace-nowrap shrink-0">
+              {cmd.command}
+            </span>
+            <span className="text-zinc-300 text-sm flex-1">{cmd.description}</span>
+          </button>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
