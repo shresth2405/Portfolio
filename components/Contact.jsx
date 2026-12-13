@@ -59,6 +59,7 @@ function Contact() {
   return (
     <form
       onSubmit={handleSubmit}
+      onClick={(e) => e.stopPropagation()}
       className="space-y-4 p-5 border border-white/[0.08] rounded-lg bg-[#090B10] font-genesix"
     >
       <div className="space-y-1">

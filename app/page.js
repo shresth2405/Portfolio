@@ -30,7 +30,9 @@ export default function Home() {
       setTimeout(() => {
         const consoleEl = document.getElementById("terminal-console");
         consoleEl?.scrollIntoView({ behavior: "smooth", block: "start" });
-        terminalInputRef.current?.focus({ preventScroll: true });
+        if (cmd.trim().toLowerCase() !== "contact") {
+          terminalInputRef.current?.focus({ preventScroll: true });
+        }
       }, 60);
     },
     [executeCommand]

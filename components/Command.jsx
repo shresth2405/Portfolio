@@ -36,7 +36,19 @@ function Command({
       onSetMinimized?.(false);
     }
     executeCommand(cmd);
-    setTimeout(() => inputRef.current?.focus(), 50);
+    if (cmd.trim().toLowerCase() !== "contact") {
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
+  };
+
+  const handleScreenClick = (e) => {
+    if (e.target.closest("input, textarea, select, button, a, label, form")) {
+      return;
+    }
+    if (typeof window !== "undefined" && window.getSelection()?.toString()) {
+      return;
+    }
+    inputRef.current?.focus();
   };
 
   return (
@@ -143,7 +155,7 @@ function Command({
             {/* Terminal Window Screen */}
             <div
               ref={scrollContainerRef}
-              onClick={() => inputRef.current?.focus()}
+              onClick={handleScreenClick}
               className={`${
                 isMaximized ? "min-h-[560px] max-h-[780px]" : "min-h-[360px] max-h-[600px]"
               } overflow-y-auto p-5 md:p-6 space-y-6 bg-[#07090D] transition-all duration-200`}
