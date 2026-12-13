@@ -1,11 +1,13 @@
 "use client";
 import { useState, useCallback, useRef } from "react";
+import Loader from "@/components/Loader";
 import BatcomputerHero from "@/components/BatcomputerHero";
 import Command from "@/components/Command";
 import BackgroundAudio from "@/components/Audio";
 import { useTerminal } from "@/context/TerminalContext";
 
 export default function Home() {
+  const [booting, setBooting] = useState(true);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [terminalMinimized, setTerminalMinimized] = useState(false);
   const terminalInputRef = useRef(null);
@@ -36,6 +38,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#050608] text-zinc-100">
+      {booting && <Loader onComplete={() => setBooting(false)} />}
       <BackgroundAudio playing={audioPlaying} />
       <BatcomputerHero
         onOpenTerminal={handleOpenTerminal}

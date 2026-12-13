@@ -81,6 +81,19 @@ function Works() {
         </div>
       </div>
 
+      {syncing && (
+        <div
+          aria-label="Syncing GitHub repositories"
+          className="relative h-2 w-full bg-[#0A0D13] border border-white/15 overflow-hidden"
+          style={{
+            clipPath:
+              "polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%)",
+          }}
+        >
+          <div className="h-full w-2/3 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent animate-pulse" />
+        </div>
+      )}
+
       {/* Tech Stack Filter Bar + Source Origin Switch */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
